@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ultimate Anniversary ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:#020617;color:#fff;overflow-x:hidden}
+
+/* LOADER */
+.loader{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;z-index:9999}
+.loader h1{font-family:'Playfair Display';font-size:3rem;background:linear-gradient(90deg,#ff8fab,#ffd166);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:0.4}50%{opacity:1}}
+
+.hidden{opacity:0;pointer-events:none}
+
+/* HERO */
+.hero{height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle,#1e293b,#020617)}
+.hero h1{font-family:'Playfair Display';font-size:4.8rem;background:linear-gradient(90deg,#ff8fab,#ffd166);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{margin-top:10px;color:#cbd5e1;font-size:1.4rem}
+
+/* PROGRESS BAR */
+.progress{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#ff8fab,#ffd166);width:0%;z-index:999}
+
+/* PARALLAX IMAGE */
+.image-box{max-width:950px;margin:100px auto;border-radius:20px;overflow:hidden;box-shadow:0 0 80px rgba(255,255,255,0.2)}
+.image-box img{width:100%;transition:transform 1s}
+.image-box:hover img{transform:scale(1.1)}
+
+/* TIMELINE */
+.timeline{max-width:900px;margin:120px auto}
+.timeline h2{text-align:center;margin-bottom:50px}
+.item{margin:30px 0;padding:20px;border-left:3px solid #ff8fab;background:rgba(255,255,255,0.05);border-radius:10px;opacity:0;transform:translateY(50px);transition:0.6s}
+.item.show{opacity:1;transform:translateY(0)}
+.item h3{color:#ffd166}
+
+/* TYPEWRITER */
+.message{max-width:800px;margin:120px auto;text-align:center;font-size:1.5rem;min-height:60px}
+
+/* GLOW CURSOR */
+.cursor{position:fixed;width:15px;height:15px;border-radius:50%;background:#ffd166;pointer-events:none;z-index:999}
+
+/* END */
+.end{height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.end h2{font-size:3rem;background:linear-gradient(90deg,#ffd166,#ff8fab);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+/* MUSIC BTN */
+.music-btn{position:fixed;bottom:20px;right:20px;background:#fff;color:#000;border-radius:50%;padding:12px;cursor:pointer}
+
+canvas{position:fixed;top:0;left:0;z-index:-1}
+</style>
+</head>
+<body>
+
+<div class="loader" id="loader"><h1>Loading Love...</h1></div>
+<div class="progress" id="progress"></div>
+<div class="cursor" id="cursor"></div>
+
+<div class="hero">
+<h1>Happy Anniversary</h1>
+<p>30 April 2005 → Infinite ❤️</p>
+</div>
+
+
+
+<div class="timeline">
+<h2>Our Journey</h2>
+<div class="item"><h3>2005 💍</h3><p>Beginning of forever</p></div>
+<div class="item"><h3>2010 🏡</h3><p>5 years together</p></div>
+<div class="item"><h3>2015 👨‍👩‍👦</h3><p>10 years love</p></div>
+<div class="item"><h3>2020 💪</h3><p>15 years strong</p></div>
+<div class="item"><h3>2025 ❤️</h3><p>20 years milestone</p></div>
+<div class="item"><h3>2026 🎉</h3><p>21 years forever</p></div>
+</div>
+
+<div class="message" id="msg"></div>
+
+<div class="end">
+<h2>Thank You Mummy ❤️ Papa</h2>
+<p>You are my forever ❤️</p>
+</div>
+
+
+
+<script>
+// LOADER
+setTimeout(()=>loader.style.display='none',2000)
+
+// TYPEWRITER
+const text="21 years of love, sacrifice, and memories... You are my everything ❤️";
+let i=0;function type(){if(i<text.length){msg.innerHTML+=text.charAt(i);i++;setTimeout(type,40)}};type();
+
+// SCROLL PROGRESS
+window.onscroll=()=>{let h=document.documentElement;let sc=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;progress.style.width=sc+'%'}
+
+// REVEAL
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('show')})});document.querySelectorAll('.item').forEach(el=>obs.observe(el));
+
+// CURSOR
+window.addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px'})
+
+
+
+// PARTICLES
+const c=document.createElement('canvas');document.body.appendChild(c);const ctx=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;let p=[];for(let i=0;i<120;i++){p.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2+1,s:Math.random()*1})}
+function draw(){ctx.clearRect(0,0,c.width,c.height);p.forEach(a=>{ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,Math.PI*2);ctx.fillStyle='white';ctx.fill();a.y+=a.s;if(a.y>c.height)a.y=0});requestAnimationFrame(draw)}draw();
+</script>
+
+
+<!-- Vercel Ready Notes:
+1. Put this file as index.html
+2. Add your image as /public/family.jpg OR same folder as index.html
+3. Deploy folder directly to Vercel
+-->
+
+</body>
+</html>
